@@ -1,142 +1,168 @@
 "use client";
 
-import { FC, useRef } from "react";
-import Image from "next/image";
-import {
-  Download,
-  Mail,
-  Globe,
-  Github,
-  Linkedin,
-  ArrowRight,
-} from "lucide-react";
+import { FC } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { Magnetic, MaskLines } from "./ui/primitives";
+import { useIntro } from "./SmoothScroll";
+
+const socials = [
+  { label: "GitHub", icon: Github, url: "https://github.com/VV0AM1" },
+  {
+    label: "LinkedIn",
+    icon: Linkedin,
+    url: "https://www.linkedin.com/in/ilia-akimov-74889133b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+  },
+  { label: "Email", icon: Mail, url: "mailto:serleb2000@gmail.com" },
+];
 
 const HomeHero: FC = () => {
-  const containerRef = useRef<HTMLElement>(null);
+  const { introDone } = useIntro();
+  // Page scroll (not a measured target) so the server and first client render agree.
   const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -150]);
+
+  // Each layer moves at its own rate as the hero scrolls away.
+  const firstLineX = useTransform(scrollY, [0, 900], ["0%", "-18%"]);
+  const secondLineX = useTransform(scrollY, [0, 900], ["0%", "14%"]);
+  const metaY = useTransform(scrollY, [0, 900], [0, -120]);
+  const fade = useTransform(scrollY, [0, 520], [1, 0]);
+  const glowScale = useTransform(scrollY, [0, 900], [1, 1.6]);
 
   return (
     <section
-      ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 md:px-16 pt-20"
-      style={{
-        background:
-          "radial-gradient(circle at 50% 50%, #1e1b4b 0%, var(--color-background) 70%)",
-      }}
+      id="top"
+      data-core="0.56,0.02,0,1"
+      data-core-mobile="0.3,0.6,-1,0.45"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-28 md:pt-32"
     >
-      {/* Background Ambience */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] mix-blend-screen animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary/20 rounded-full blur-[120px] mix-blend-screen" />
-      </div>
+      {/* Ember glow sitting behind the 3D core */}
+      <motion.div
+        aria-hidden
+        style={{ scale: glowScale }}
+        className="pointer-events-none absolute right-[-10%] top-[10%] h-[70vh] w-[70vh] rounded-full bg-ember/20 blur-[140px] md:right-[8%]"
+      />
 
-      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-6 text-center lg:text-left"
-        >
+      <div className="shell relative flex flex-1 flex-col">
+        {/* Scroll-linked values live on wrappers; entrance animations on inner elements,
+            otherwise the entrance tween would overwrite the shared `fade` value. */}
+        <motion.div style={{ y: metaY, opacity: fade }}>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/10 text-sm font-medium text-accent"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: introDone ? 1 : 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="grid grid-cols-2 gap-6 eyebrow text-muted md:grid-cols-4"
           >
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+            <span className="flex items-center gap-2 text-bone">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
+              </span>
+              Available for work
             </span>
-            Available for Freelance & Full-time
+            <span className="hidden md:block">Freelance &amp; Full-time</span>
+            <span className="hidden md:block">41.38° N, 2.17° E</span>
+            <span className="text-right">Portfolio ©{new Date().getFullYear()}</span>
           </motion.div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight">
-            Ilia <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
-              Akimov
-            </span>
-          </h1>
-
-          <p className="text-lg md:text-2xl text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Senior Front-End Developer crafting{" "}
-            <span className="text-white font-semibold">exceptional</span> digital experiences
-            with Next.js, React, and modern web technologies.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start pt-4">
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="#projects"
-              className="flex items-center gap-2 px-8 py-4 bg-primary text-white rounded-full font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all"
-            >
-              View Projects <ArrowRight size={20} />
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="/images/resume.pdf"
-              download
-              className="flex items-center gap-2 px-8 py-4 glass text-white rounded-full font-medium hover:bg-white/10 transition-all"
-            >
-              Resume <Download size={18} />
-            </motion.a>
-          </div>
-
-          <div className="flex items-center justify-center lg:justify-start gap-6 pt-8 text-gray-400">
-            {[
-              { icon: Github, url: "https://github.com/VV0AM1" },
-              { icon: Linkedin, url: "https://www.linkedin.com/in/ilia-akimov-74889133b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" },
-              { icon: Mail, url: "mailto:serleb2000@gmail.com" },
-              { icon: Globe, url: "https://iliaakimov.netlify.app" },
-            ].map((social, i) => (
-              <motion.a
-                key={i}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -5, color: "#fff" }}
-                className="hover:text-white transition-colors"
-              >
-                <social.icon size={24} />
-              </motion.a>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Right Content - Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          style={{ y: y1 }}
-          className="relative hidden lg:block"
-        >
-          <div className="relative z-10 w-full max-w-[500px] mx-auto">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full blur-[100px] opacity-20 animate-pulse" />
-            <Image
-              src="/images/portfolio.png"
-              alt="Ilia Akimov"
-              width={600}
-              height={800}
-              quality={100}
-              priority
-              className="relative z-10 object-contain drop-shadow-2xl hover:scale-[1.02] transition-transform duration-500 ease-out"
-            />
-          </div>
+        <div className="mt-auto pb-8 md:pb-12">
+          <h1 className="font-sans font-semibold uppercase leading-[0.82] tracking-[-0.055em] text-bone">
+            <motion.span style={{ x: firstLineX }} className="block">
+              <MaskLines
+                animateNow={introDone}
+                delay={0.1}
+                lines={[
+                  <span key="1" className="text-[clamp(4.5rem,17vw,17rem)]">
+                    Ilia
+                  </span>,
+                ]}
+              />
+            </motion.span>
+            <motion.span style={{ x: secondLineX }} className="block md:pl-[18vw]">
+              <MaskLines
+                animateNow={introDone}
+                delay={0.22}
+                lines={[
+                  <span
+                    key="2"
+                    className="font-serif text-[clamp(4.5rem,17vw,17rem)] normal-case italic font-normal tracking-[-0.03em]"
+                  >
+                    Akimov<span className="text-ember">.</span>
+                  </span>,
+                ]}
+              />
+            </motion.span>
+          </h1>
 
-          {/* Floating Elements */}
-          <motion.div
-            style={{ y: y2 }}
-            className="absolute top-20 -right-10 glass p-4 rounded-2xl flex items-center gap-3 shadow-xl z-20 animate-bounce-slow"
-          >
-            <div className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="text-sm font-medium">2+ Years Exp.</span>
+          <motion.div style={{ opacity: fade }}>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={introDone ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end"
+            >
+              <p className="max-w-md text-lg leading-relaxed text-bone/70 md:col-span-5 md:text-xl">
+                Senior Front-End Developer crafting{" "}
+                <span className="font-serif text-2xl italic text-bone md:text-[1.6rem]">exceptional</span> digital
+                experiences with Next.js, React, and modern web technologies.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 md:col-span-4">
+                <Magnetic>
+                  <a
+                    href="#projects"
+                    className="group flex items-center gap-3 rounded-full bg-bone py-2 pl-6 pr-2 font-medium text-ink transition-colors hover:bg-ember"
+                  >
+                    View selected work
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-bone transition-transform group-hover:rotate-[-45deg]">
+                      <ArrowDownRight size={18} />
+                    </span>
+                  </a>
+                </Magnetic>
+                <a
+                  href="/images/resume.pdf"
+                  download
+                  className="group flex items-center gap-1.5 border-b border-line pb-1 text-sm text-bone/80 transition-colors hover:border-ember hover:text-bone"
+                >
+                  Résumé (PDF)
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
+                {socials.map(({ label, icon: Icon, url }) => (
+                  <a
+                    key={label}
+                    href={url}
+                    target={url.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-bone/70 transition-all hover:-translate-y-1 hover:border-ember hover:text-ember"
+                  >
+                    <Icon size={18} />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
+        </div>
+
+        <motion.div
+          style={{ opacity: fade }}
+          className="flex items-center justify-between border-t border-line py-5 eyebrow text-muted"
+        >
+          <span>Scroll to explore</span>
+          <span className="relative h-8 w-px overflow-hidden bg-line">
+            <motion.span
+              className="absolute left-0 top-0 h-1/2 w-px bg-ember"
+              animate={{ y: ["-100%", "200%"] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+          <span className="hidden sm:inline">Next.js · React · Motion</span>
         </motion.div>
       </div>
     </section>

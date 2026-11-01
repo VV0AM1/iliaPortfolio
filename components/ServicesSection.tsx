@@ -1,130 +1,81 @@
 "use client";
 
-import { FC, useState, useEffect } from "react";
-import { motion, AnimatePresence, Variants, wrap } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import ServiceCard from "./cards/ServiceCard";
+import { FC } from "react";
+import { motion } from "framer-motion";
+import { MaskLines, Reveal, SectionLabel } from "./ui/primitives";
 import { services } from "../data/services";
 
-const variants: Variants = {
-  enter: (direction: number) => {
-    return {
-      x: direction > 0 ? 500 : -500,
-      opacity: 0,
-      scale: 0.9,
-    };
-  },
-  center: {
-    zIndex: 1,
-    x: 0,
-    opacity: 1,
-    scale: 1,
-    transition: {
-      x: { type: "spring", stiffness: 300, damping: 30 },
-      opacity: { duration: 0.2 },
-    }
-  },
-  exit: (direction: number) => {
-    return {
-      zIndex: 0,
-      x: direction < 0 ? 500 : -500,
-      opacity: 0,
-      scale: 0.9,
-      transition: {
-        x: { type: "spring", stiffness: 300, damping: 30 },
-        opacity: { duration: 0.2 },
-      }
-    };
-  },
-};
-
-const ServicesSection: FC = () => {
-  const [[page, direction], setPage] = useState([0, 0]);
-  const [cardsPerView, setCardsPerView] = useState(3);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768) setCardsPerView(1);
-      else if (window.innerWidth < 1280) setCardsPerView(2);
-      else setCardsPerView(3);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const serviceIndex = wrap(0, services.length, page);
-
-  const paginate = (newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
-  };
-
-  const visibleServices = [];
-  for (let i = 0; i < cardsPerView; i++) {
-    visibleServices.push(services[(serviceIndex + i) % services.length]);
-  }
-
-  return (
-    <section id="services" className="relative py-24 px-4 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <span className="text-accent font-medium tracking-wider mb-2 block uppercase text-sm">What I Do</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Specialized Services
+const ServicesSection: FC = () => (
+  <section
+    id="services"
+    data-core="-0.82,-0.55,-2.5,0.55"
+    data-core-mobile="-0.75,0.85,-3,0.35"
+    className="relative py-24 md:py-40"
+  >
+    <div className="shell grid gap-14 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-32">
+          <SectionLabel index="02">Services</SectionLabel>
+          <h2 className="mt-8 text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-bone md:text-7xl">
+            <MaskLines
+              lines={[
+                "What I",
+                <span key="i" className="font-serif font-normal italic">
+                  do best<span className="text-ember">.</span>
+                </span>,
+              ]}
+            />
           </h2>
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
-          {/* Controls - Mobile Only (Top) or Desktop (Sides) */}
-          <div className="hidden md:block">
-            <button onClick={() => paginate(-1)} className="p-4 rounded-full border border-white/10 hover:bg-white/10 text-white transition-all hover:scale-105 active:scale-95">
-              <ChevronLeft size={24} />
-            </button>
-          </div>
-
-
-          <div className="flex justify-center gap-6 overflow-visible w-full min-h-[380px]">
-            <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-              {visibleServices.map((service, i) => (
-                <motion.div
-                  key={`${service.title}-${page}-${i}`}
-                  custom={direction}
-                  variants={variants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  layout
-                  className="w-full sm:w-[320px] md:w-[350px] flex-shrink-0"
-                >
-                  <ServiceCard {...service} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          <div className="hidden md:block">
-            <button onClick={() => paginate(1)} className="p-4 rounded-full border border-white/10 hover:bg-white/10 text-white transition-all hover:scale-105 active:scale-95">
-              <ChevronRight size={24} />
-            </button>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="flex md:hidden gap-4 mt-8">
-            <button onClick={() => paginate(-1)} className="p-4 rounded-full border border-white/10 hover:bg-white/10 text-white transition-all hover:scale-105 active:scale-95">
-              <ChevronLeft size={24} />
-            </button>
-            <button onClick={() => paginate(1)} className="p-4 rounded-full border border-white/10 hover:bg-white/10 text-white transition-all hover:scale-105 active:scale-95">
-              <ChevronRight size={24} />
-            </button>
-          </div>
-
+          <Reveal delay={0.2}>
+            <p className="mt-8 max-w-sm leading-relaxed text-bone/60">
+              From the first wireframe to production — interfaces that load fast, feel alive and stay
+              maintainable as the product grows.
+            </p>
+          </Reveal>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <ul className="border-t border-line lg:col-span-8">
+        {services.map((service, i) => (
+          <motion.li
+            key={service.title}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 0.9, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="group relative overflow-hidden border-b border-line"
+          >
+            {/* Ember fill that rises on hover */}
+            <span className="absolute inset-0 origin-bottom scale-y-0 bg-ember transition-transform duration-500 ease-out-expo group-hover:scale-y-100" />
+
+            <div className="relative grid grid-cols-12 items-start gap-4 px-2 py-8 transition-colors duration-500 group-hover:text-ink md:px-6 md:py-10">
+              <span className="col-span-2 eyebrow pt-2 text-muted transition-colors group-hover:text-ink/70 md:col-span-1">
+                0{i + 1}
+              </span>
+              <div className="col-span-10 md:col-span-6">
+                <h3 className="text-2xl font-medium tracking-tight text-bone transition-colors group-hover:text-ink md:text-4xl">
+                  {service.title}
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/55 transition-colors group-hover:text-ink/80 md:text-base">
+                  {service.description}
+                </p>
+              </div>
+              <div className="col-span-10 col-start-3 flex flex-wrap gap-2 md:col-span-4 md:col-start-auto md:justify-end md:pt-1">
+                {service.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-line px-3 py-1 text-xs text-bone/70 transition-colors group-hover:border-ink/25 group-hover:text-ink"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default ServicesSection;

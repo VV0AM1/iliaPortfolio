@@ -1,26 +1,27 @@
-import Image from "next/image";
 import HomeHero from "@/components/HomeHero";
+import Marquee from "@/components/Marquee";
+import About from "@/components/About";
 import ServicesSection from "@/components/ServicesSection";
-import PersonalSkills from "@/components/PersonalSkills";
-import ProjectCarousel from "@/components/ProjectCarousel";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import SkillsGrid from "@/components/SkillsGrid";
+import ProjectShowcase from "@/components/ProjectShowcase";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import SkillsSection from "@/components/SkillsSection";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div>
+    <>
       <HomeHero />
+      <Marquee />
+      <About />
       <ServicesSection />
-      <PersonalSkills />
-      <ProjectCarousel />
-      <TestimonialCarousel />
+      <ProjectShowcase />
       <ExperienceTimeline />
-      <SkillsGrid />
+      <SkillsSection />
+      <TestimonialCarousel />
       <ContactSection />
       <Footer />
-    </div>
+    </>
   );
 }
