@@ -1,0 +1,46 @@
+{
+  "name": "Ilia Akimov",
+  "title": "Full Stack Developer",
+  "focus": "Interactive 3D, motion and complete web products, from interface to database",
+  "location": "Barcelona, Spain",
+  "timeZone": "Europe/Madrid",
+  "email": "serleb2000@gmail.com",
+  "phone": { "display": "+34 658 684 091", "href": "tel:+34658684091" },
+  "links": {
+    "github": "https://github.com/VV0AM1",
+    "linkedin": "https://www.linkedin.com/in/ilia-akimov-74889133b",
+    "currentSite": "https://iliaakimov.netlify.app"
+  },
+  "experience": [
+    {
+      "company": "Store Alarcón", "place": "Barcelona, Spain", "title": "Web Systems Administrator & Developer", "from": "Oct 2024", "to": "Present",
+      "work": ["Custom PHP plugins that extend WooCommerce", "MySQL and server optimisation for the shop and its admin panel", "Interface improvements with Elementor, Bricks, CSS and PHP", "Server maintenance and security"]
+    },
+    {
+      "company": "CROC", "place": "Moscow (remote)", "title": "Full Stack Developer (Frontend Focus)", "from": "Dec 2023", "to": "Sep 2024",
+      "work": ["Led frontend development of core features with React and TypeScript", "Lazy loading and memoisation to reduce load times", "REST API integration", "Unit and integration tests with Jest and React Testing Library", "Agile planning with JIRA"]
+    },
+    {
+      "company": "Okkam Group", "place": "Remote", "title": "Front-End Developer", "from": "Jun 2023", "to": "Nov 2023",
+      "work": ["React applications with reusable components and Redux", "Responsive interfaces from Figma, with GSAP animation", "REST API integration"]
+    }
+  ],
+  "education": [
+    { "school": "Institut Pedralbes, Barcelona", "title": "Higher Technician in Web Application Development (DAW)", "from": "Sep 2025", "to": "May 2027 (expected)" },
+    { "school": "Institut Pedralbes, Barcelona", "title": "Technician in Microcomputer Systems and Networks (SMR)", "from": "Sep 2022", "to": "May 2025" }
+  ],
+  "languages": [
+    { "name": "Russian", "level": "Native" },
+    { "name": "English", "level": "Professional (B2)" },
+    { "name": "Spanish", "level": "Professional (B2/C1)" },
+    { "name": "Catalan", "level": "Elementary (A2)" }
+  ],
+  "services": ["Interactive 3D and motion websites", "Front-end development with React and Next.js", "Back end and databases with Node.js, NestJS and PostgreSQL", "WordPress and WooCommerce", "Accessible, responsive interfaces built from Figma"],
+  "tools": {
+    "frontend": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Sass", "Tailwind CSS", "Material UI", "Redux Toolkit", "Zustand", "React Query"],
+    "motionAnd3d": ["Three.js", "React Three Fiber", "GSAP", "Framer Motion", "GLSL", "Blender"],
+    "backend": ["Node.js", "NestJS", "PHP", "PostgreSQL", "MySQL", "MongoDB", "Prisma", "GraphQL", "REST"],
+    "delivery": ["Git", "Docker", "GitHub Actions", "AWS S3", "Vite", "Webpack", "Jest", "Cypress"],
+    "aiAssisted": "Uses AI-assisted development and says so openly"
+  }
+}

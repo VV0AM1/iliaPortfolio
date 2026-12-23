@@ -1,0 +1,8 @@
+# The site lives in the-set/. The older version stays in the root folder and is no longer built.
+[build]
+  base = "the-set"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

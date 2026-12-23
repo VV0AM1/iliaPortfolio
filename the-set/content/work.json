@@ -1,0 +1,210 @@
+[
+ {
+  "slug": "vanta",
+  "name": "VANTA",
+  "tag": "Concept project",
+  "kind": "Car customisation",
+  "line": "Wrap, tint, polish and protect one real-time car, in English and Arabic.",
+  "built": [
+   "React",
+   "Three.js",
+   "GLSL",
+   "Fastify",
+   "Blender"
+  ],
+  "hard": "Dirt, foam, scratches and water beads are not videos. They are shader layers that follow the shape of the car, and scrolling back undoes the work.",
+  "url": "https://vanta-beige-theta.vercel.app",
+  "colour": "#3b3f46"
+ },
+ {
+  "slug": "nearnow",
+  "name": "NearNow",
+  "tag": "My own product",
+  "kind": "Neighbourhood app",
+  "line": "Closures, events, lost keys. Neighbours post it, others confirm it, and it expires.",
+  "built": [
+   "Next.js",
+   "NestJS",
+   "Prisma",
+   "PostgreSQL",
+   "Socket.IO",
+   "MapLibre",
+   "Expo"
+  ],
+  "hard": "Being honest about uncertain information. Posts expire, one person gets one answer, and \"community confirmed\" needs at least two people within 24 hours.",
+  "url": "https://nearnow.vercel.app",
+  "colour": "#6fa9cf"
+ },
+ {
+  "slug": "tesser",
+  "name": "TESSER",
+  "tag": "Concept project",
+  "kind": "Watch store",
+  "line": "A product film you control by scrolling, an exploded view and a watch configurator.",
+  "built": [
+   "TypeScript",
+   "Vite",
+   "Three.js",
+   "PostgreSQL",
+   "Blender"
+  ],
+  "hard": "The film is 241 transparent frames rendered in Cycles and tied to the scroll position, so it plays forwards and backwards over live page content.",
+  "url": "https://tesser-pi.vercel.app",
+  "colour": "#27345c"
+ },
+ {
+  "slug": "a-filo",
+  "name": "A Filo",
+  "tag": "Concept project",
+  "kind": "Café",
+  "line": "A menu, online ordering and a studio where every drink is prepared live in an empty glass.",
+  "built": [
+   "React",
+   "WebGL2",
+   "Matter.js",
+   "Hono"
+  ],
+  "hard": "A real fluid simulation. Each cell stores how much light the liquid absorbs, so colours mix as liquids do, and density decides what sinks.",
+  "url": "https://a-filo.vercel.app",
+  "colour": "#b9855a"
+ },
+ {
+  "slug": "kiln",
+  "name": "KILN",
+  "tag": "Concept project",
+  "kind": "Sneaker and fashion store",
+  "line": "A shutter lifts on a rainy street and you walk into a 3D shop.",
+  "built": [
+   "React",
+   "React Three Fiber",
+   "GSAP",
+   "Hono",
+   "PostgreSQL",
+   "Blender"
+  ],
+  "hard": "Making a full 3D shop usable on a phone. In a throttled browser test at phone size, the scene download went from 9.72 MB to 2.67 MB.",
+  "url": "https://kiln-puce.vercel.app",
+  "colour": "#a8432f"
+ },
+ {
+  "slug": "issen",
+  "name": "ISSEN",
+  "tag": "Concept project",
+  "kind": "Sushi bar",
+  "line": "A 58-dish menu, a roll builder that prepares your roll in 3D, ordering and table bookings.",
+  "built": [
+   "React",
+   "Three.js",
+   "GSAP",
+   "Hono",
+   "PostgreSQL"
+  ],
+  "hard": "The cut face of each roll is painted from the recipe, so you see exactly the fillings you chose, in the right place.",
+  "url": "https://issen-sushi.vercel.app",
+  "colour": "#3a3f7d"
+ },
+ {
+  "slug": "norel",
+  "name": "NOREL",
+  "tag": "Concept project",
+  "kind": "Perfume atelier",
+  "line": "Compose a fragrance, then choose the glass, cap, label and gift box.",
+  "built": [
+   "React",
+   "React Three Fiber",
+   "Express",
+   "PostgreSQL",
+   "Blender"
+  ],
+  "hard": "Believable glass in the browser. The bottle has a real inner cavity, and the liquid is fitted to it.",
+  "url": "https://norel-one.vercel.app",
+  "colour": "#2c4a3b"
+ },
+ {
+  "slug": "aerform",
+  "name": "AERFORM",
+  "tag": "Concept project",
+  "kind": "Home climate systems",
+  "line": "Five machines come apart in 3D, and you fly through the air duct.",
+  "built": [
+   "TypeScript",
+   "Vite",
+   "Three.js",
+   "Blender"
+  ],
+  "hard": "Five detailed machines share one viewer. The heat pump has 127,758 triangles in a 1.4 MB file, and every part can be isolated and turned.",
+  "url": "https://aerform-eight.vercel.app",
+  "colour": "#3f8488"
+ },
+ {
+  "slug": "form",
+  "name": "FORM",
+  "tag": "Concept project",
+  "kind": "Barber studio",
+  "line": "Walk from the street into the chair, then book, move or cancel a visit.",
+  "built": [
+   "Next.js",
+   "GSAP",
+   "PostgreSQL",
+   "Blender"
+  ],
+  "hard": "The walk-in is 420 still frames drawn on a canvas, because playing a normal video backwards stutters. Booking never waits for them.",
+  "url": "https://form-barber.vercel.app",
+  "colour": "#d09a35"
+ },
+ {
+  "slug": "alarcon",
+  "name": "La Tienda de Alarcón",
+  "tag": "Part of my current job",
+  "kind": "Furniture store",
+  "line": "A WooCommerce furniture store, part of my current job.",
+  "built": [
+   "WordPress",
+   "WooCommerce",
+   "PHP",
+   "MySQL"
+  ],
+  "url": "https://latiendadealarcon.com",
+  "colour": "#93a687"
+ },
+ {
+  "slug": "almascotas",
+  "name": "Almascotas",
+  "tag": "Website",
+  "kind": "Pet funeral service",
+  "line": "A WordPress site for a pet funeral service.",
+  "built": [
+   "WordPress",
+   "PHP"
+  ],
+  "url": "https://almascotas.com",
+  "colour": "#c98f8a"
+ },
+ {
+  "slug": "aniverse",
+  "name": "Aniverse",
+  "tag": "Personal project",
+  "kind": "Anime discovery",
+  "line": "A site for discovering anime.",
+  "built": [
+   "Next.js",
+   "MongoDB",
+   "Auth.js"
+  ],
+  "url": "https://aniverses.netlify.app",
+  "colour": "#7a55c4"
+ },
+ {
+  "slug": "luzanimal",
+  "name": "Luz Animal",
+  "tag": "Past work",
+  "kind": "Pet memorial service",
+  "line": "Past work for a pet memorial company that has since closed.",
+  "built": [
+   "React",
+   "Framer Motion"
+  ],
+  "url": "https://luzanimal.netlify.app",
+  "colour": "#d9bd74"
+ }
+]
